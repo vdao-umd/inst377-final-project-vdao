@@ -1,0 +1,29 @@
+{
+  "name": "inst377-final-project-vdao",
+  "version": "1.0.0",
+  "description": "Bus Reliability App Vercel Deployment",
+  "homepage": "https://github.com/vdao-umd/inst377-final-project-vdao#readme",
+  "bugs": {
+    "url": "https://github.com/vdao-umd/inst377-final-project-vdao/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vdao-umd/inst377-final-project-vdao.git"
+  },
+  "license": "ISC",
+  "author": "Vivian Dao",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "start": "nodemon -e '*'",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "body-parser": "^2.4.0",
+    "dotenv": "^18.0.10",
+    "env": "^0.0.2",
+    "express": "^5.3.0",
+    "nodemon": "^3.1.14"
+  }
+}
