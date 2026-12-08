@@ -16,7 +16,7 @@ const supabaseKey = process.env.SUPABASE_KEY;
 const supabase = supabaseClient.createClient(supabaseUrl, supabaseKey);
 
 app.get('/', (req, res) => {
-  res.sendFile('public/index.html', { root: __dirname });
+  res.sendFile('public/BusReliabilityHomePage.html', { root: __dirname });
 });
 
 app.listen(port, () => {
