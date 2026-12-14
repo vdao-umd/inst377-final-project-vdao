@@ -109,15 +109,6 @@ app.get('/reliability', async (req, res) => {
     if (isOnTime(Number(r.deviation_min))) hours[hour].onTime += 1;
   });
 
-  const byHour = Object.keys(hours)
-    .map(Number)
-    .sort((a, b) => a - b)
-    .map((hour) => ({
-      hour: hour,
-      readings: hours[hour].total,
-      on_time_pct: Math.round((1000 * hours[hour].onTime) / hours[hour].total) / 10,
-    }));
-
   console.log(`Calculated reliability from ${total} readings`);
   res.json({
     route: route,
@@ -126,37 +117,7 @@ app.get('/reliability', async (req, res) => {
       on_time_pct: total === 0 ? null : Math.round((1000 * onTime) / total) / 10,
       avg_delay: avgDelay === null ? null : Math.round(avgDelay * 10) / 10,
     },
-    byHour: byHour,
   });
-});
-
-// EXTERNAL provider: live buses on one route from WMATA
-app.get('/live', async (req, res) => {
-  const route = req.query.route;
-  console.log(`Attempting to get live buses for route: ${route}`);
-
-  if (!route) {
-    res.statusCode = 400;
-    res.json({ message: 'A route is required' });
-    return;
-  }
-
-  const wmata = await fetch(
-    `https://api.wmata.com/Bus.svc/json/jBusPositions?RouteID=${encodeURIComponent(route)}`,
-    { headers: { api_key: process.env.WMATA_API_KEY } }
-  );
-
-  if (!wmata.ok) {
-    console.log(`WMATA error: ${wmata.status}`);
-    res.statusCode = 502;
-    res.json({ message: 'An error occurred when attempting to reach WMATA' });
-  } else {
-    const body = await wmata.json();
-    const buses = body.BusPositions || [];
-    const late = buses.filter((bus) => bus.Deviation > 5).length;
-    console.log(`Received ${buses.length} buses, ${late} late`);
-    res.json({ route: route, total: buses.length, late: late });
-  }
 });
 
 // WRITE to database: rider feedback
