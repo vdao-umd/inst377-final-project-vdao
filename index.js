@@ -16,7 +16,6 @@ const supabaseKey = process.env.SUPABASE_PUBLISHABLE_KEY;
 const supabase = supabaseClient.createClient(supabaseUrl, supabaseKey);
 
 
-
 app.get('/', (req, res) => {
   res.sendFile('public/BusReliabilityHomePage.html', { root: __dirname });
 });
@@ -84,41 +83,48 @@ app.get('/reliability', async (req, res) => {
   }
 
   // "On time" = between 2 minutes early and 5 minutes late
-  const isOnTime = (d) => d >= -2 && d <= 5;
 
   const total = rows.length;
-  const onTime = rows.filter((r) => isOnTime(Number(r.deviation_min))).length;
-  const avgDelay =
-    total === 0
-      ? null
-      : rows.reduce((sum, r) => sum + Number(r.deviation_min), 0) / total;
-
-  // Group by hour of day in Washington, DC time
-  const hours = {};
+  let onTime = 0;
   rows.forEach((r) => {
-    const hour =
-      Number(
-        new Date(r.recorded_at).toLocaleString('en-US', {
-          hour: 'numeric',
-          hour12: false,
-          timeZone: 'America/New_York',
-        })
-      ) % 24;
-    if (!hours[hour]) hours[hour] = { total: 0, onTime: 0 };
-    hours[hour].total += 1;
-    if (isOnTime(Number(r.deviation_min))) hours[hour].onTime += 1;
+    let deviation = Number(r.deviation_min);
+
+    if (deviation >= -2 && deviation <= 5) {
+        onTime++
+    }
   });
+
+  let onTimePercentage = null;
+
+  if (total > 0) {
+    onTimePercentage = (onTime/total) * 100;
+    onTimePercentage = Number(onTimePercentage.toFixed(1));
+  }
+  //Calculate average schedule deviation 
+
+  let avgDelay = null;
+  if (total > 0) {
+    let sum = 0;
+
+    rows.forEach((r) => {
+        sum += Number(r.deviation_min);
+    });
+
+    avgDelay = sum / total;
+    avgDelay = Number(avgDelay.toFixed(1));
+  }
 
   console.log(`Calculated reliability from ${total} readings`);
   res.json({
     route: route,
     summary: {
       total_readings: total,
-      on_time_pct: total === 0 ? null : Math.round((1000 * onTime) / total) / 10,
-      avg_delay: avgDelay === null ? null : Math.round(avgDelay * 10) / 10,
+      on_time_pct: onTimePercentage,
+      avg_delay: avgDelay
     },
   });
 });
+
 
 // WRITE to database: rider feedback
 app.post('/feedback', async (req, res) => {
@@ -155,6 +161,36 @@ app.post('/feedback', async (req, res) => {
     console.log(`Saved Data: ${JSON.stringify(data)}`);
     res.json(data);
   }
+});
+
+//external provider: Live bus route from WMATA
+app.get('/live', async (req, res) => {
+  const route = req.query.route;
+  console.log(`Attempting to get live buses for route: ${route}`);
+
+  const wmata = await fetch(
+    `https://api.wmata.com/Bus.svc/json/jBusPositions?RouteID=${route}`,
+    { headers: { api_key: process.env.WMATA_API_KEY } }
+  );
+
+  if (!wmata.ok) {
+    console.log(`WMATA error: ${wmata.status}`);
+    res.statusCode = 502;
+    res.json({ message: 'An error occurred when attempting to reach WMATA' });
+    return;
+  }
+
+  const body = await wmata.json();
+  const buses = body.BusPositions;
+
+  let late = 0;
+  buses.forEach((bus) => {
+    if (bus.Deviation > 5) {
+      late++;
+    }
+  });
+
+  res.json({ route: route, total: buses.length, late: late });
 });
 
 // ONE-TIME: copy WMATA's route list into the routes table
