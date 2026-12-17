@@ -2,13 +2,49 @@
     <head>
         <title>Bus reliability Home Page</title>
         <link rel="stylesheet" href="busReliability-style.css">
-        <script src="BusReliabilityHomePage.js" defer></script>
+        <script src="BusReliabilityFunctionPage.js" defer></script>
     </head>
 
     <body>
         <header>
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRt1eDwf-6PMnkq4DrEyc5cwquE3Gf49-bgKXvrjtJY&s=10" alt="MetroBus Logo" style="width: 100%; height: auto;">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRt1eDwf-6PMnkq4DrEyc5cwquE3Gf49-bgKXvrjtJY&s=10" alt="MetroBus Logo" class="header-img";">
         </header>
-        <h1>Welcome to the home page - Vivian Dao </h1>
+        <nav id="main-nav">
+            <ul>
+                <li><a href="BusReliabilityHomePage.html">Home</a></li>
+                <li><a href="busReliabilityAboutPage.html">About</a></li>
+                <li><a href="busReliabilityFunctionPage.html">Project Functionality</a></li>
+            </ul>
+        </nav>
+
+        <div class="main-container">
+            <h1>How reliable is your bus route? </h1>
+            <p>Understand Metrobus reliability through historical performance data and real-time bus information.</p>
+            <a href="busReliabilityFunctionPage.html" class="explore-button"><span class="text">Explore Route Reliability</span></a>
+        </div>
+
+
+        <div class="row">
+            <div class="column">
+                <h2>Route Reliability</h2>
+                <p>View on-time percentages and average schedule deviations for different bus routes.</p>
+                <img src="https://cdn-icons-png.flaticon.com/512/227/227451.png" alt="percentage icon" style="width: 100px; height: auto;">
+            </div>
+            <div class="column">
+                <h2>Live Bus Updates</h2>
+                <p>See how many buses are currently running late.</p>
+                <img src="https://static.thenounproject.com/png/4478907-200.png" alt="percentage icon" style="width: 100px; height: auto;">
+            </div>
+            <div class="column">
+                <h2>Route Comparison</h2>
+                <p>Compare the reliability of different Metrobus routes.</p>
+                <img src="https://cdn-icons-png.flaticon.com/512/900/900772.png" alt="percentage icon" style="width: 100px; height: auto;">
+            </div>
+            <div class="column">
+                <h2>Rider Feedback</h2>
+                <p>Share your experiences with MetroBus routes</p>
+                <img src="https://cdn-icons-png.flaticon.com/512/1087/1087916.png" alt="percentage icon" style="width: 100px; height: auto;">
+            </div>
+        </div>
     </body>
 </html>

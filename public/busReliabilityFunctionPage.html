@@ -1,0 +1,48 @@
+<html>
+    <head>
+        <title>About</title>
+        <link rel="stylesheet" href="busReliability-style.css">
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script src="BusReliabilityFunctionPage.js" defer></script>
+
+    </head>
+
+    <body>
+        <header>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRt1eDwf-6PMnkq4DrEyc5cwquE3Gf49-bgKXvrjtJY&s=10" alt="MetroBus Logo" class="header-img";">
+        </header>
+        <nav id="main-nav">
+            <ul>
+                <li><a href="BusReliabilityHomePage.html">Home</a></li>
+                <li><a href="busReliabilityAboutPage.html">About</a></li>
+                <li><a href="busReliabilityFunctionPage.html">Project Functionality</a></li>
+            </ul>
+        </nav>
+        <div class="main-container">
+            <h1>Project Functionality</h1>
+            <p>This is where users can test all the 5 features of the Bus Reliability App</p>
+        </div>
+        <div class="row">
+            <div class="column">
+                <h2>Route Search</h2>
+                <form id="route-search-form">
+                    <label for="route-input">Choose a bus route:</label>
+                    <select id="route-input">
+                        <option value="">Select a route</option>
+                        <button type="submit">Search Route</button>
+                    </select>
+                </form>
+            </div>
+            <div class="column">
+                <h2>Features</h2>
+                <ul>
+                    <li>Route Search</li>
+                    <li>Reliability Scorecard</li>
+                    <li>Live Bus information</li>
+                    <li>Route Comparison</li>
+                    <li>Rider Feedback</li>
+                </ul>
+            </div>
+        </div>
+    </body>
+</html>
