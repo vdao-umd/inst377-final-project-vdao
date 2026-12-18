@@ -41,6 +41,15 @@ body {
     width: 100%;
 }
 
+#bar-chart {
+    background-color: #ffffff;
+    text-align: center;
+    color: rgb(0, 0, 0);
+    padding: 16px;
+    margin: 20px auto;
+    width: 100%;
+}
+
 
 * {
   box-sizing: border-box;
@@ -58,7 +67,7 @@ body {
     background-color: rgb(32, 101, 251);
     flex: 1;
     padding: 10px;
-    height: 300px; /* Should be removed. Only for demonstration */
+    min-height: 300px;
     text-align: center;
     color: white;
 
@@ -75,7 +84,7 @@ body {
 }
 
 /* CSS */
-.explore-button {
+.blue-button {
     display: inline-block;
   background-color: rgb(32, 101, 251);
   color: white;
@@ -84,14 +93,22 @@ body {
   border-radius: 8px;
 }
 
-.explore-button:hover {
+.blue-button:hover {
     background-color: lightblue;
 }
 
 
 @media (min-width: 768px) {
-  .explore-button {
+  .blue-button {
     font-size: 24px;
     min-width: 196px;
   }
+}
+
+#score-card {
+    background: white;
+    color: #1f2933;
+    border-radius: 12px;
+    padding: 16px 24px;
+    margin-top: 16px;
 }

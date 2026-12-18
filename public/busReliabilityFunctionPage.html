@@ -9,7 +9,7 @@
 
     <body>
         <header>
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRt1eDwf-6PMnkq4DrEyc5cwquE3Gf49-bgKXvrjtJY&s=10" alt="MetroBus Logo" class="header-img";">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRt1eDwf-6PMnkq4DrEyc5cwquE3Gf49-bgKXvrjtJY&s=10" alt="MetroBus Logo" class="header-img">
         </header>
         <nav id="main-nav">
             <ul>
@@ -27,22 +27,50 @@
                 <h2>Route Search</h2>
                 <form id="route-search-form">
                     <label for="route-input">Choose a bus route:</label>
-                    <select id="route-input">
+                    <select id="route-input" name="route">
                         <option value="">Select a route</option>
-                        <button type="submit">Search Route</button>
                     </select>
+                    <button type="submit">Search Route</button>
                 </form>
+                <p id="message"></p>
+                <div id="score-card">
+                    <h3 id="card-route"></h3>
+                    <h2 id="card-percent"></h2>
+                    <p id="card-label"></p>
+                    <p id="card-delay"></p>
+                    <p id="card-readings"></p>
+                    <hr>
+
+                    <h3>Live Bus Status</h3>
+                    <p id="card-live"></p>
+            </div>
             </div>
             <div class="column">
-                <h2>Features</h2>
-                <ul>
-                    <li>Route Search</li>
-                    <li>Reliability Scorecard</li>
-                    <li>Live Bus information</li>
-                    <li>Route Comparison</li>
-                    <li>Rider Feedback</li>
-                </ul>
+                <h2>Feedback</h2>
+                <h3>Was this information accurate? Please search a route before submitting feedback.</h3>
+                <button type="button" id="yes-button">Yes</button>
+                <button type="button" id="no-button">No</button>
+                <label for="comment-input">Comments (Optional):</label>
+                <input id="comment-input" type="text" maxlength="500">
+                <p id="feedback-message"></p>
             </div>
+        </div>
+        <div id="bar-chart">
+            <h1>Compare Routes</h1>
+            <p>Select the bus routes you want to compare to see their on-time performance.</p>
+            <form id="compare-form" onsubmit="compareSelectedRoutes(); return false;">
+                <label for="compare-routes">Select bus routes:</label>
+                <select id="compare-routes" name="routes" multiple size="5"></select>
+                <p>Please hold command (Mac) or Control (Windows) to select multiple routes.</p>
+                <button type="submit" class="blue-button">Compare routes</button>
+            </form>
+            <p id="chart-message"></p>
+            <div id="route-chart-container">
+
+                 <canvas id="route-chart"></canvas>
+
+            </div>
+
         </div>
     </body>
 </html>
