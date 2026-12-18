@@ -27,7 +27,7 @@
                 <h2>Route Search</h2>
                 <form id="route-search-form">
                     <label for="route-input">Choose a bus route:</label>
-                    <select id="route-input" name="route">
+                    <select id="route-input">
                         <option value="">Select a route</option>
                     </select>
                     <button type="submit">Search Route</button>
@@ -47,11 +47,12 @@
             </div>
             <div class="column">
                 <h2>Feedback</h2>
-                <h3>Was this information accurate? Please search a route before submitting feedback.</h3>
-                <button type="button" id="yes-button">Yes</button>
-                <button type="button" id="no-button">No</button>
+                <h3>Was this information accurate? Please search a route before submitting feedback. </h3>
+                <h3>To submit a comment, write it out first, then click yes or no. </h3>
                 <label for="comment-input">Comments (Optional):</label>
                 <input id="comment-input" type="text" maxlength="500">
+                <button type="button" id="yes-button">Yes</button>
+                <button type="button" id="no-button">No</button>
                 <p id="feedback-message"></p>
             </div>
         </div>
@@ -60,7 +61,7 @@
             <p>Select the bus routes you want to compare to see their on-time performance.</p>
             <form id="compare-form" onsubmit="compareSelectedRoutes(); return false;">
                 <label for="compare-routes">Select bus routes:</label>
-                <select id="compare-routes" name="routes" multiple size="5"></select>
+                <select id="compare-routes" multiple size="5"></select>
                 <p>Please hold command (Mac) or Control (Windows) to select multiple routes.</p>
                 <button type="submit" class="blue-button">Compare routes</button>
             </form>

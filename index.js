@@ -15,6 +15,9 @@ const supabaseUrl = process.env.SUPABASE_URL;
 const supabaseKey = process.env.SUPABASE_PUBLISHABLE_KEY;
 const supabase = supabaseClient.createClient(supabaseUrl, supabaseKey);
 
+//WMATA API Key
+const wmataApiKey= process.env.WMATA_API_KEY;
+
 
 app.get('/', (req, res) => {
   res.sendFile('public/BusReliabilityHomePage.html', { root: __dirname });
@@ -57,7 +60,7 @@ app.get('/reliability', async (req, res) => {
   const pageSize = 1000;
   let error = null;
 
-  while (true) {
+  while (rows.length < 2000) {
     const result = await supabase
       .from('snapshots')
       .select('deviation_min, recorded_at')
@@ -71,7 +74,11 @@ app.get('/reliability', async (req, res) => {
       break;
     }
     rows = rows.concat(result.data);
-    if (result.data.length < pageSize || rows.length >= 20000) break;
+
+    if (result.data.length < pageSize) {
+        break;
+    }
+
     from += pageSize;
   }
 
@@ -233,12 +240,14 @@ app.get('/load-routes', async (req, res) => {
   }
 });
 
-// BACKGROUND: save current bus positions (call this on a schedule)
+// BACKGROUND: save current bus positions
 app.get('/collect', async (req, res) => {
   console.log('Attempting to collect bus positions');
 
   const wmata = await fetch('https://api.wmata.com/Bus.svc/json/jBusPositions', {
-    headers: { api_key: process.env.WMATA_API_KEY },
+    headers: { 
+        api_key: wmataApiKey
+     },
   });
 
   if (!wmata.ok) {

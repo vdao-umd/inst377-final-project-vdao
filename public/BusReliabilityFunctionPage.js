@@ -73,7 +73,7 @@ async function loadCard(route) {
         document.getElementById('card-route').textContent = `Route ${data.route}`;
         document.getElementById('card-percent').textContent = `${s.on_time_pct}% on time`;
         document.getElementById('card-label').textContent = getLabel(s.on_time_pct, s.total_readings);
-        document.getElementById('card-delay').textContent = `Average delay: ${s.avg_delay} min`;
+        document.getElementById('card-delay').textContent = `Average schedule deviation: ${s.avg_delay} min`;
         document.getElementById('card-readings').textContent = `Based on ${s.total_readings} readings`;
 
         message.textContent = '';
