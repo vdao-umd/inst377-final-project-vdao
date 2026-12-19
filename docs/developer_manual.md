@@ -55,8 +55,9 @@ To configure a new Supabase project:
 - Create a new Supabase project
 - Open Supabase Table Editor
 - Create these 3 tables with these variables
-    - routes
-    | Column | Data Type |
-    | :--- | :---: |
-    | route_id | Text |
-    | name | Bus route name |
+
+**routes**
+| Column | Data Type |
+| :--- | :---: |
+| route_id | Text |
+| name | Bus route name |
