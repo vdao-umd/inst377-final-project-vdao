@@ -1,4 +1,4 @@
-## Bus Reliability App
+# Bus Reliability App
 
 ## Description
 The Bus Reliability Application is designed to help users, specifically MetroBus riders explore and compare the reliability of WMATA bus routes. The application will retrieve bus-related data through the WMATA API. Users will be able to search for individual bus routes, view a bar chart of their reliability comparison, and send feedback about the reliability to a Supabase database.
