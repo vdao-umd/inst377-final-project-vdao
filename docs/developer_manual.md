@@ -60,4 +60,23 @@ To configure a new Supabase project:
 | Column | Data Type |
 | :--- | :---: |
 | route_id | Text |
-| name | Bus route name |
+| name | Text |
+
+**snapshots**
+| Column | Data Type |
+| :--- | :---: |
+| id | int8 |
+| created_at | timestampz |
+| route_id | text |
+| direction | text |
+| vehicle_id | int8 |
+| deviation_min | numeric |
+| recorded_at | timestampz |
+
+**feedback**
+| Column | Data Type |
+| :--- | :---: |
+| id | int8 |
+| route_id | Text |
+| comment | Text |
+| created_at | timestampz |
