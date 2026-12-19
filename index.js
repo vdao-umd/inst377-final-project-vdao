@@ -20,7 +20,7 @@ const wmataApiKey= process.env.WMATA_API_KEY;
 
 
 app.get('/', (req, res) => {
-  res.sendFile('public/BusReliabilityHomePage.html', { root: __dirname });
+  res.sendFile('public/busReliabilityHomePage.html', { root: __dirname });
 });
 
 
