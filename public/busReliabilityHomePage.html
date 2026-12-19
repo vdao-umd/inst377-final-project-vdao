@@ -2,7 +2,9 @@
     <head>
         <title>Bus reliability Home Page</title>
         <link rel="stylesheet" href="busReliability-style.css">
-        <script src="busReliabilityFunctionPage.js" defer></script>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css">
+        <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js" defer></script>
+        <script src="busReliabilityHomePage.js" defer></script>
     </head>
 
     <body>
@@ -23,7 +25,16 @@
             <a href="busReliabilityFunctionPage.html" class="blue-button"><span class="text">Explore Route Reliability</span></a>
         </div>
 
-
+        <div class="swiper">
+  <!-- Additional required wrapper -->
+            <div class="swiper-wrapper" id="busSlides"></div>
+            <!-- If we need pagination -->
+            <div class="swiper-pagination"></div>
+            <!-- If we need navigation buttons -->
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-button-next"></div>
+        </div>
+        <br>
         <div class="row">
             <div class="column">
                 <h2>Route Reliability</h2>
