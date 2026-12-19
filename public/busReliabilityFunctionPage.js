@@ -125,7 +125,7 @@ async function loadLive(route) {
 
 }
 
-//Checks what routes users selected when calls the function compareRoutes(route
+//Checks what routes users selected when calls the function compareRoutes(route)
 function compareSelectedRoutes() {
     const select = document.getElementById('compare-routes');
 
@@ -183,7 +183,7 @@ async function compareRoutes(routes) {
     }
 }
 
-//draws the bar chart
+//Draws the bar chart
 function drawRouteChart(results) {
     if (routeChart) {
         routeChart.destroy();

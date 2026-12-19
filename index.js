@@ -24,7 +24,7 @@ app.get('/', (req, res) => {
 });
 
 
-// READ from database: route list for the search box
+// READ from database: retrieves route list from database for the search dropdown menu
 app.get('/routes', async (req, res) => {
   console.log('Attempting to get all Routes');
 
@@ -200,7 +200,7 @@ app.get('/live', async (req, res) => {
   res.json({ route: route, total: buses.length, late: late });
 });
 
-// ONE-TIME: copy WMATA's route list into the routes table
+// One-time: copy WMATA's route list into the routes table
 app.get('/load-routes', async (req, res) => {
   console.log('Attempting to load routes from WMATA');
 
@@ -240,7 +240,7 @@ app.get('/load-routes', async (req, res) => {
   }
 });
 
-// BACKGROUND: save current bus positions
+// save current bus positions into the database
 app.get('/collect', async (req, res) => {
   console.log('Attempting to collect bus positions');
 
