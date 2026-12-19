@@ -80,3 +80,39 @@ To configure a new Supabase project:
 | route_id | Text |
 | comment | Text |
 | created_at | timestampz |
+
+### WMATA API Configuration
+The appliction uses the WMATA API to retrieve bus-related information.
+Future developers need their own API Key to run the application:
+
+- Visit [WMATA API](https://developer.wmata.com/)
+- Create an account and obtain an API key
+- Add the API key to the .env file using the WMATA_API_KEY variable
+
+## Running the Application on a Server
+This section explains how to start the application on a local server then deployed using Vercel.
+
+### Running the Application Locally
+1. Open the terminal in the main project directory
+2. Run the following command: `npm start`
+    1. Terminal should respond back with "App is available on port: 3000"
+3. Open a web browser and navigate to `http://localhost:3000`
+    1. The application should be accessible locally. To stop `npm start`, press Control + C
+
+### Deployment on Vercel
+Future developers who need to manage or update the deployment must have access to the Vercel project.
+
+To deploy or update the application:
+1. Sign in to Vercel
+2. Open the Bus Reliability App project
+3. Ensure required environment variables are configured in the project settings
+4. Push updated application code to the connected GitHub repository
+5. Vercel automatically build and deploy updated application when changes are pushed
+
+## API Documentation
+This section documents the backend API endpoints.
+
+| HTTP Method | Endpoint | Description |
+| :--- | :---: | ---: |
+| route_id | Text | Hi |
+
