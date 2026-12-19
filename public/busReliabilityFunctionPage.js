@@ -292,7 +292,4 @@ document.getElementById('route-search-form').addEventListener('submit', (event) 
 
 });
 
-
-
-
 populateForm();
