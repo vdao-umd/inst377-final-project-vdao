@@ -114,5 +114,23 @@ This section documents the backend API endpoints.
 
 | HTTP Method | Endpoint | Description |
 | :--- | :---: | ---: |
-| route_id | Text | Hi |
+| GET | / | Application's home page |
+| GET | /routes | Retrieves the list of bus routes from the database for the route search dropdown |
+| GET | /reliability | Retrieves reliability data for a selected bus route including on-time percentages and average schedule deviation|
+| POST | /feedback | Save user feedback about bus route reliability to the database|
+| GET | /live | Retrieves live bus positions for a selected route and calculates how many buses are late |
+| GET | /load-routes | Retrieves route list and saves the routes to Supabase database **One time setup** |
+| GET | /collect | Retrieves current bus positions from WMATA and stores observations in the database snapshots table |
 
+## Known Bugs and Future Developemnt
+
+### Known Bugs and Limitations
+- **External API Dependency:** Because this application depends on the WMATA API to retrieve live bus information. If the API is unavailable, some application features may not display updated information.
+- **Data Availability:** Reliability calculations depend on the availability and completeness of collected bus observations
+    - **Note:**: Right now because this application was just built, there are not enough readings for the application to determine if a route is usually on time, sometimes late, or often late.
+
+### Future Development Roadmap
+Some improvements for the future could be:
+1. **Detailed Route Information:** Provide additional information about bus routes, including stop and schedules
+2. **Improved Error Handling:** Provide more informative messages when external API requests or database operations fail
+3. **Automated Testing:** Incorporate automated tests for backend endpoints and frontend functionality to maintain future updates. 

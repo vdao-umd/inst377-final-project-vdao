@@ -43,7 +43,7 @@ app.get('/routes', async (req, res) => {
   }
 });
 
-// READ from database: score card and chart data for one route
+// READ from database: score card with on-time percentage and average schedule deviation
 app.get('/reliability', async (req, res) => {
   const route = req.query.route;
   console.log(`Attempting to get reliability for route: ${route}`);
