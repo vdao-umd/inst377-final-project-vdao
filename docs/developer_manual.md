@@ -55,8 +55,7 @@ To configure a new Supabase project:
 - Create a new Supabase project
 - Open Supabase Table Editor
 - Create these 3 tables with these variables
-| hi  |   |   |   |   |
-|---|---|---|---|---|
-|   |   |   |   |   |
-|   |   |   |   |   |
-|   |   |   |   |   |
+
+| Left | Center | Right |
+| :--- | :---: | ---: |
+| Text | Text | Text |
